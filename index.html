@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Music Album Collection Manager</title>
+    <link rel="stylesheet" href="styles.cs">
+</head>
+<body>
+    <header>
+        <h3>Music Album Collection</h3>
+    </header>
+    
+    <form>
+        <label for="albumName">Album Name: </label>
+        <input id="albumName" type="text" require placeholder="Enter album name">
+        <br><br>
+        
+        <label for="releaseYear">Release Year: </label>
+        <input id="releaseYear" type="number" required placeholder="Enter release year">
+        <br><br>
+        
+        <label for="genre">Genre: </label>
+        <select id="genre">
+            <option value="">Select genre</option>
+            <option value="Pop">Pop</option>
+            <option value="Rock">Rock</option>
+            <option value="Jazz">Jazz</option>
+            <option value="Clasical">Clasical</option>
+        </select>
+        <br><br>
+        
+        <label for="favorite">Mark as Favorite: </label>
+        <input type="checkbox" id="favorite">
+        <br><br>
+        
+        <button id="addAlbumBtn" type="button" style="background-color: rgb(76, 175, 80);">Add Album</button>
+        <span id="error-message"></span>
+    </form>
+
+    <h2>Album List</h2>
+    <ul id="albumList"></ul>
+    
+    <h2>Favorites Album</h2>
+    <ul id="favoriteAlbumList"></ul>
+
+    <script>
+        const albumName=document.getElementById("albumName");
+        const releaseYear=document.getElementById("releaseYear");
+        const genre=document.getElementById("genre");
+        const favorite=document.getElementById("favorite");
+        const addAlbumBtn=document.getElementById("addAlbumBtn");
+        const errormessage=document.getElementById("error-message");
+        const albumList=document.getElementById("albumList");
+        const favoriteAlbumList=document.getElementById("favoriteAlbumList");
+
+        addAlbumBtn.addEventListener('click', function(){
+            const name=albumName.value.trim();
+            const year=releaseYear.value.trim();
+            const genrename=genre.value;
+            if(!name || !year || !genrename){
+                errormessage.textContent="Please fill out all fields!";
+                return;
+            }
+            errormessage.textContent="";
+            const li=document.createElement("li");
+            li.innerHTML=`<em>Released:</em>${year}| <em>Genre:</em>${genrename}| <em>Name:</em>${name}`;
+            if(!favorite.checked){
+                albumList.appendChild(li);
+            }else{
+                favoriteAlbumList.appendChild(li);
+            }
+            albumName.value="";
+            releaseYear.value="";
+            genre.value="";
+            favorite.checked=false;
+        });
+    </script>
+</body>
+</html>
